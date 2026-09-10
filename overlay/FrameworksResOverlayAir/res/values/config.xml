@@ -474,4 +474,7 @@
     <!-- Fast and slow brightness ramp rates from stock AospFrameworkResOverlay. -->
     <integer name="config_brightness_ramp_rate_fast">2466</integer>
     <integer name="config_brightness_ramp_rate_slow">1973</integer>
+
+    <!-- Bytes that the PinnerService will pin for WebView -->
+    <integer name="config_pinnerWebviewPinBytes">20971520</integer>
 </resources>
