@@ -227,6 +227,9 @@ ro.vendor.mediatek.platform=MT6835
 ro.soc.model=MT6835
 ro.soc.manufacturer=Mediatek
 
+# Power
+vendor.powerhal.disp.idle_support=false
+
 # Radio
 persist.vendor.radio.fd.counter=150
 persist.vendor.radio.fd.off.counter=50
