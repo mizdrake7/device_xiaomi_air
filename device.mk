@@ -129,6 +129,9 @@ PRODUCT_PACKAGES += \
 # Disable EPPE
 TARGET_DISABLE_EPPE := true
 
+# Dexpreopt
+PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
+
 # Enable whole-program R8 Java optimizations for SystemUI and system_server
 SYSTEM_OPTIMIZE_JAVA := true
 SYSTEMUI_OPTIMIZE_JAVA := true
