@@ -1,6 +1,58 @@
 {
   "Nodes": [
     {
+      "Name": "MemFreq",
+      "Path": "/sys/devices/platform/soc/1c00f000.dvfsrc/mtk-dvfsrc-devfreq/devfreq/mtk-dvfsrc-devfreq/userspace/set_freq",
+      "Values": [
+        "4266000000",
+        "3200000000",
+        "2400000000",
+        "1866000000",
+        "1600000000",
+        "1200000000",
+        "800000000",
+        "0"
+      ],
+      "DefaultIndex": 7,
+      "ResetOnInit": true,
+      "Comments": [
+        "Userspace governor; 0 requests lowest OPP (800000000) to release floor vote."
+      ]
+    },
+    {
+      "Name": "GpuFreqMin",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "44"
+      ],
+      "DefaultIndex": 4,
+      "ResetOnInit": true,
+      "Comments": [
+        "Uses LIMIT_FPSGO (GPUPPM_PRIO_2); THERMAL/BATT/PBM/SRAMRC/SEGMENT strictly override.",
+        "Kernel clamps indices > minfreq_idx automatically across stock/OC/MT6835T tables.",
+        "MT6835M OC table: [0]=1072 MHz, [10]=935 MHz, [20]=812 MHz, [30]=700 MHz, [42]=390 MHz."
+      ]
+    },
+    {
+      "Name": "GpuFreqMax",
+      "Path": "/sys/kernel/ged/hal/custom_upbound_gpu_freq",
+      "Values": [
+        "10",
+        "20",
+        "0"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true,
+      "Comments": [
+        "Uses LIMIT_FPSGO (GPUPPM_PRIO_2); 0 allows full segment max (1072 MHz on MT6835M OC).",
+        "MT6835M OC table: [10]=935 MHz (602 mW), [20]=812 MHz (441 mW)."
+      ]
+    },
+    {
       "Name": "CPULittleClusterMaxFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
@@ -16,12 +68,15 @@
       "Name": "CPULittleClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
       "Values": [
+        "2000000",
+        "1800000",
         "1500000",
         "1200000",
+        "1000000",
         "950000",
         "650000"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 6,
       "ResetOnInit": true
     },
     {
@@ -40,77 +95,86 @@
       "Name": "CPUBigClusterMinFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
       "Values": [
+        "2200000",
+        "2000000",
+        "1800000",
+        "1700000",
         "1400000",
         "1200000",
+        "1100000",
         "1000000",
         "700000"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 8,
       "ResetOnInit": true
     },
     {
       "Name": "Policy0Rate",
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us",
       "Values": [
+        "0",
+        "500",
         "1000"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "Policy6Rate",
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/rate_limit_us",
       "Values": [
+        "0",
+        "500",
         "1000"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "TopAppUclampMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
-        "0",
-        "25",
-        "40",
-        "50",
+        "100",
         "75",
-        "100"
+        "50",
+        "40",
+        "25",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
       "Name": "ForegroundUclampMin",
       "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
       "Values": [
-        "0",
-        "25",
-        "50",
+        "100",
         "75",
-        "100"
+        "50",
+        "25",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
       "Name": "TopAppLatencySensitive",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive",
       "Values": [
-        "0",
-        "1"
+        "1",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
       "Name": "ForegroundLatencySensitive",
       "Path": "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive",
       "Values": [
-        "0",
-        "1"
+        "1",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -161,28 +225,28 @@
       "Value": "1800000"
     },
     {
-      "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterMinFreq",
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "GpuFreqMax",
       "Duration": 0,
-      "Value": "1500000"
+      "Value": "10"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterMinFreq",
+      "Node": "CPULittleClusterMinFreq",
       "Duration": 0,
       "Value": "1200000"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "TopAppUclampMin",
+      "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "100"
+      "Value": "1100000"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "ForegroundUclampMin",
+      "Node": "TopAppUclampMin",
       "Duration": 0,
-      "Value": "100"
+      "Value": "40"
     },
     {
       "PowerHint": "INTERACTION",
@@ -192,33 +256,33 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "ForegroundLatencySensitive",
+      "Node": "MemFreq",
       "Duration": 0,
-      "Value": "1"
+      "Value": "3200000000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "Policy0Rate",
       "Duration": 0,
-      "Value": "1000"
+      "Value": "500"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "Policy6Rate",
       "Duration": 0,
-      "Value": "1000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 3000,
-      "Value": "1400000"
+      "Value": "500"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 3000,
-      "Value": "1500000"
+      "Value": "2000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 3000,
+      "Value": "2200000"
     },
     {
       "PowerHint": "LAUNCH",
@@ -246,15 +310,51 @@
     },
     {
       "PowerHint": "LAUNCH",
+      "Node": "MemFreq",
+      "Duration": 3000,
+      "Value": "4266000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GpuFreqMin",
+      "Duration": 3000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
       "Node": "Policy0Rate",
       "Duration": 3000,
-      "Value": "1000"
+      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy6Rate",
       "Duration": 3000,
-      "Value": "1000"
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_CHANGE",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1250,
+      "Value": "1500000"
+    },
+    {
+      "PowerHint": "DISPLAY_CHANGE",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 1250,
+      "Value": "1700000"
+    },
+    {
+      "PowerHint": "DISPLAY_CHANGE",
+      "Node": "TopAppUclampMin",
+      "Duration": 1250,
+      "Value": "40"
+    },
+    {
+      "PowerHint": "DISPLAY_CHANGE",
+      "Node": "MemFreq",
+      "Duration": 1250,
+      "Value": "3200000000"
     },
     {
       "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
@@ -263,10 +363,52 @@
       "Value": "AUDIO_STREAMING_LOW_LATENCY"
     },
     {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1500000"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "1000000"
+    },
+    {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "PowerHALRenderingState",
       "Duration": 0,
       "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1500000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "1400000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "TopAppUclampMin",
+      "Duration": 0,
+      "Value": "40"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "MemFreq",
+      "Duration": 0,
+      "Value": "3200000000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GpuFreqMin",
+      "Duration": 0,
+      "Value": "20"
     }
   ]
 }
