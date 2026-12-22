@@ -30,4 +30,7 @@
 
     <!-- Preferred max refresh rate at keyguard, if supported by the display. -->
     <integer name="config_keyguardMaxRefreshRate">60</integer>
+
+    <!-- Content padding for rounded display corners. -->
+    <dimen name="rounded_corner_content_padding">36.0px</dimen>
 </resources>

@@ -466,5 +466,12 @@
     <bool name="config_carrier_wfc_ims_available">true</bool>
 
     <!-- The amount to scale fullscreen snapshots for Overview and snapshot starting windows. -->
-    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
+    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.6</item>
+
+    <!-- Whether this device supports Always-On Display (false for LCD panel). -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">false</bool>
+
+    <!-- Fast and slow brightness ramp rates from stock AospFrameworkResOverlay. -->
+    <integer name="config_brightness_ramp_rate_fast">2466</integer>
+    <integer name="config_brightness_ramp_rate_slow">1973</integer>
 </resources>
