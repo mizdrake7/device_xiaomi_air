@@ -110,24 +110,26 @@
     },
     {
       "Name": "Policy0Rate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/vorpal/rate_limit_us",
       "Values": [
         "0",
         "500",
-        "1000"
+        "1000",
+        "2000"
       ],
-      "DefaultIndex": 2,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
       "Name": "Policy6Rate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/vorpal/rate_limit_us",
       "Values": [
         "0",
         "500",
-        "1000"
+        "1000",
+        "2000"
       ],
-      "DefaultIndex": 2,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
