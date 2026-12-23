@@ -204,6 +204,10 @@ on post-fs-data
 #touch funtions permissions setting
     chown system system /sys/class/touch/touch_dev/palm_sensor
     chmod 0664 /sys/class/touch/touch_dev/palm_sensor
+    chown system system /sys/devices/platform/soc/11013000.spi/spi_master/spi3/spi3.0/fts_glove_mode
+    chmod 0664 /sys/devices/platform/soc/11013000.spi/spi_master/spi3/spi3.0/fts_glove_mode
+    chown system system /sys/devices/platform/11013000.spi/spi_master/spi3/spi3.0/fts_glove_mode
+    chmod 0664 /sys/devices/platform/11013000.spi/spi_master/spi3/spi3.0/fts_glove_mode
         
     chmod 0666 /dev/pmem_multimedia
 
