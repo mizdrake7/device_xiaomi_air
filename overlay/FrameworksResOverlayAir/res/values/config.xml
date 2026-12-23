@@ -1,7 +1,7 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright (C) 2023 The LineageOS Project
-  SPDX-License-Identifier: Apache-2.0
+     Copyright (C) 2023 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
     <!-- Array of desired screen brightness in nits corresponding to the lux values
@@ -477,4 +477,15 @@
 
     <!-- Bytes that the PinnerService will pin for WebView -->
     <integer name="config_pinnerWebviewPinBytes">20971520</integer>
+
+    <!-- Enable Doze / App Standby auto power modes from stock AospFrameworkResOverlay -->
+    <bool name="config_enableAutoPowerModes">true</bool>
+
+    <!-- Decouple auto-suspend and interactive power modes from display state from stock FrameworkResOverlay -->
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+    <!-- Whether the device enables standalone (SA) and non-standalone (NSA) 5G NR -->
+    <bool name="config_telephony5gStandalone">true</bool>
+    <bool name="config_telephony5gNonStandalone">true</bool>
 </resources>

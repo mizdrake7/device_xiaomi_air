@@ -231,16 +231,28 @@ PRODUCT_COPY_FILES += \
 
 # Overlays
 PRODUCT_PACKAGES += \
+    DeviceAsWebcamOverlayAir \
     FrameworksResOverlayAir \
+    LineageResOverlayAir \
+    NcmTetheringOverlay \
+    SettingsProviderOverlayAir \
     SettingsResOverlayAir \
     SystemUIOverlayAir \
     TetheringConfigOverlayAir \
-    WifiOverlayAir \
-    DeviceAsWebcamOverlayAir \
-    NcmTetheringOverlay
+    WifiOverlayAir
 
 PRODUCT_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay
+
+ifneq ($(wildcard packages/apps/Settings/res/values/evolution_strings.xml),)
+PRODUCT_PACKAGE_OVERLAYS += \
+    $(LOCAL_PATH)/overlay-evox/settings
+endif
+
+ifneq ($(shell grep -ql config_deviceImageDrawable frameworks/base/core/res/res/values/*.xml 2>/dev/null && echo yes),)
+PRODUCT_PACKAGE_OVERLAYS += \
+    $(LOCAL_PATH)/overlay-evox/frameworks
+endif
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
