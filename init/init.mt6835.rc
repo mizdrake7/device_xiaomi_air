@@ -321,8 +321,8 @@ on post-fs-data
     chown system camera /sys/kernel/debug/mtk_cam_dbg/2/ctrl
 
     # Flashlight
-    chmod 0666 /sys/bus/platform/devices/flashlights_ocp8132/torch_brightness
-    chown system system /sys/bus/platform/devices/flashlights_ocp8132/torch_brightness
+    chown system camera /sys/bus/platform/devices/flashlights_ocp8132/torch_brightness
+    chmod 0664 /sys/bus/platform/devices/flashlights_ocp8132/torch_brightness
 
     # QVGA
     chmod 0666 /sys/class/qvga_cam/qvga_depth/light

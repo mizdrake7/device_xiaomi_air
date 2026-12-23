@@ -1,0 +1,4 @@
+# Flashlight
+allow cameraserver sysfs:dir search;
+allow cameraserver sysfs_flashlight:dir search;
+allow cameraserver sysfs_flashlight:file rw_file_perms;

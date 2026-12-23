@@ -9,3 +9,6 @@ type sysfs_touch, fs_type, sysfs_type;
 # Battery
 type sysfs_battery, fs_type, sysfs_type;
 type sysfs_battery_writable, fs_type, sysfs_type;
+
+# Flashlight
+type sysfs_flashlight, fs_type, sysfs_type;
