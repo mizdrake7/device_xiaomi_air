@@ -2,7 +2,9 @@
   "Nodes": [
     {
       "Name": "MemFreq",
-      "Path": "/sys/devices/platform/soc/1c00f000.dvfsrc/mtk-dvfsrc-devfreq/devfreq/mtk-dvfsrc-devfreq/userspace/set_freq",
+      "Paths": [
+        "/sys/devices/platform/soc/1c00f000.dvfsrc/mtk-dvfsrc-devfreq/devfreq/mtk-dvfsrc-devfreq/userspace/set_freq"
+      ],
       "Values": [
         "4266000000",
         "3200000000",
@@ -21,7 +23,9 @@
     },
     {
       "Name": "GpuFreqMin",
-      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Paths": [
+        "/sys/kernel/ged/hal/custom_boost_gpu_freq"
+      ],
       "Values": [
         "0",
         "10",
@@ -39,7 +43,9 @@
     },
     {
       "Name": "GpuFreqMax",
-      "Path": "/sys/kernel/ged/hal/custom_upbound_gpu_freq",
+      "Paths": [
+        "/sys/kernel/ged/hal/custom_upbound_gpu_freq"
+      ],
       "Values": [
         "10",
         "20",
@@ -54,7 +60,9 @@
     },
     {
       "Name": "CPULittleClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq"
+      ],
       "Values": [
         "2000000",
         "1800000",
@@ -66,7 +74,9 @@
     },
     {
       "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq"
+      ],
       "Values": [
         "2000000",
         "1800000",
@@ -81,7 +91,9 @@
     },
     {
       "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq"
+      ],
       "Values": [
         "2200000",
         "2000000",
@@ -93,7 +105,9 @@
     },
     {
       "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq"
+      ],
       "Values": [
         "2200000",
         "2000000",
@@ -110,7 +124,9 @@
     },
     {
       "Name": "Policy0Rate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/vorpal/rate_limit_us",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/vorpal/rate_limit_us"
+      ],
       "Values": [
         "0",
         "500",
@@ -122,7 +138,9 @@
     },
     {
       "Name": "Policy6Rate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/vorpal/rate_limit_us",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/vorpal/rate_limit_us"
+      ],
       "Values": [
         "0",
         "500",
@@ -134,7 +152,9 @@
     },
     {
       "Name": "TopAppUclampMin",
-      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.min"
+      ],
       "Values": [
         "100",
         "75",
@@ -148,7 +168,9 @@
     },
     {
       "Name": "ForegroundUclampMin",
-      "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
+      "Paths": [
+        "/dev/cpuctl/foreground/cpu.uclamp.min"
+      ],
       "Values": [
         "100",
         "75",
@@ -161,7 +183,9 @@
     },
     {
       "Name": "TopAppLatencySensitive",
-      "Path": "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive",
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
+      ],
       "Values": [
         "1",
         "0"
@@ -171,7 +195,9 @@
     },
     {
       "Name": "ForegroundLatencySensitive",
-      "Path": "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive",
+      "Paths": [
+        "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive"
+      ],
       "Values": [
         "1",
         "0"
@@ -181,29 +207,41 @@
     },
     {
       "Name": "PowerHALMainState",
-      "Path": "vendor.powerhal.state",
+      "Paths": [
+        "vendor.powerhal.state"
+      ],
       "Values": [
         "SUSTAINED_PERFORMANCE",
         ""
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": false,
       "Type": "Property"
     },
     {
       "Name": "PowerHALAudioState",
-      "Path": "vendor.powerhal.audio",
+      "Paths": [
+        "vendor.powerhal.audio"
+      ],
       "Values": [
         "AUDIO_STREAMING_LOW_LATENCY",
         ""
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": false,
       "Type": "Property"
     },
     {
       "Name": "PowerHALRenderingState",
-      "Path": "vendor.powerhal.rendering",
+      "Paths": [
+        "vendor.powerhal.rendering"
+      ],
       "Values": [
         "EXPENSIVE_RENDERING",
         ""
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": false,
       "Type": "Property"
     }
   ],
