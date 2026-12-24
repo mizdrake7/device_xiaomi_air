@@ -190,7 +190,7 @@
         "1",
         "0"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -315,61 +315,61 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "2000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "2200000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TopAppUclampMin",
-      "Duration": 3000,
-      "Value": "100"
+      "Duration": 2000,
+      "Value": "75"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "ForegroundUclampMin",
-      "Duration": 3000,
-      "Value": "100"
+      "Duration": 2000,
+      "Value": "50"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TopAppLatencySensitive",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "ForegroundLatencySensitive",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "MemFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "4266000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "GpuFreqMin",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy0Rate",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy6Rate",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "0"
     },
     {
